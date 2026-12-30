@@ -10,7 +10,7 @@ This project simulates such hospitals, with network flows, logins and alerts, an
 
 ## The simulated hospital
 
-52 machines, 84 people in 7 departments, 120 days, about 145,000 flows per hospital. In three of four hospitals there is an attacker who gets in, gains rights, moves to other machines, collects patient data and sends it out. How long each step takes and what comes next is different every time.
+52 machines, 84 people in 7 departments, 120 days, about 154,000 flows per hospital. In three of four hospitals there is an attacker who gets in, gains rights, moves to other machines, collects patient data and sends it out. How long each step takes and what comes next is different every time.
 
 Normal life is noisy on purpose: backups at night, a weekly vulnerability scan, updates that call home on the minute, nurses helping out in other departments, night shifts, forgotten passwords, large honest uploads. The attacker causes less than 5% of the flows.
 
@@ -108,7 +108,7 @@ The analyst also doesn't need real names. `privacy.py` replaces them with a keye
 
 ## Run it
 
-Python 3.11 or newer.
+Python 3.12 or newer.
 
 ```
 git clone https://github.com/abdiqanicusman9/hospital-apt-forecast
