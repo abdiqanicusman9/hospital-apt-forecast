@@ -1,0 +1,27 @@
+{
+  "incidents": 200,
+  "staff_hours": 16,
+  "harm_left": {
+    "do nothing": 1.0,
+    "isolate by risk": 0.776,
+    "reinstall by risk": 0.658,
+    "optimised plan": 0.411
+  },
+  "optimised_never_worse": true,
+  "actions_per_incident": {
+    "leave": 40.1,
+    "patch": 6.5,
+    "isolate": 3.4,
+    "reinstall": 1.9
+  },
+  "cut": {
+    "incidents": 200,
+    "connections_a_day": 749,
+    "blocked": 20.985,
+    "share_of_traffic_lost": {
+      "unplug the database": 0.0822,
+      "unplug the infected machines": 0.1674,
+      "minimum cut": 0.0316
+    }
+  }
+}

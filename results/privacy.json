@@ -1,0 +1,38 @@
+{
+  "people": 840,
+  "night_shift": 157,
+  "flagged_in_two_months": {
+    "fixed rule": {
+      "night": 1.0,
+      "day": 0.146
+    },
+    "own habits": {
+      "night": 0.0,
+      "day": 0.091
+    },
+    "foreign systems": {
+      "night": 0.015,
+      "day": 0.022
+    }
+  },
+  "stolen_accounts": {
+    "night": 19,
+    "day": 101
+  },
+  "stolen_accounts_flagged": {
+    "fixed rule": {
+      "night": 1.0,
+      "day": 0.98
+    },
+    "own habits": {
+      "night": 0.0,
+      "day": 0.851
+    },
+    "foreign systems": {
+      "night": 0.895,
+      "day": 0.921
+    }
+  },
+  "same_result_on_hidden_names": true,
+  "names_left_in_table": false
+}

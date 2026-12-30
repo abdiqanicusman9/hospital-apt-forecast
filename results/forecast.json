@@ -1,0 +1,263 @@
+{
+  "hospitals": {
+    "train": 72,
+    "check": 18,
+    "test": 30
+  },
+  "test_days": 2970,
+  "days_ahead": 7,
+  "stages": [
+    "none",
+    "foothold",
+    "privilege",
+    "lateral",
+    "collection",
+    "exfiltration"
+  ],
+  "test_days_per_stage": [
+    1549,
+    148,
+    148,
+    391,
+    278,
+    456
+  ],
+  "settings": [
+    {
+      "model": "chain",
+      "setting": 0.15,
+      "log_loss": 1.059
+    },
+    {
+      "model": "chain",
+      "setting": 0.3,
+      "log_loss": 1.145
+    },
+    {
+      "model": "chain",
+      "setting": 0.5,
+      "log_loss": 1.253
+    },
+    {
+      "model": "chain",
+      "setting": 0.8,
+      "log_loss": 1.355
+    },
+    {
+      "model": "forest",
+      "setting": 5,
+      "log_loss": 1.052
+    },
+    {
+      "model": "forest",
+      "setting": 15,
+      "log_loss": 1.092
+    },
+    {
+      "model": "forest",
+      "setting": 40,
+      "log_loss": 1.159
+    }
+  ],
+  "models": {
+    "always the usual odds": {
+      "macro_f1": 0.11425831673674118,
+      "balanced_accuracy": 0.16666666666666666,
+      "log_loss": 1.4183546501181419,
+      "accuracy": 0.5215488215488215
+    },
+    "chain": {
+      "macro_f1": 0.35142427540827875,
+      "balanced_accuracy": 0.3821099504740118,
+      "log_loss": 0.9428226843964816,
+      "accuracy": 0.6531986531986532,
+      "setting": 0.15,
+      "warning": {
+        "limit": 0.15,
+        "thefts": 22,
+        "warned_before": 22,
+        "warned_late": 0,
+        "never": 0,
+        "median_days_ahead": 32.5,
+        "false_alarm_days_per_30": 0.0
+      },
+      "confusion": [
+        [
+          1355,
+          0,
+          0,
+          23,
+          0,
+          171
+        ],
+        [
+          141,
+          2,
+          1,
+          4,
+          0,
+          0
+        ],
+        [
+          118,
+          0,
+          0,
+          29,
+          0,
+          1
+        ],
+        [
+          102,
+          0,
+          0,
+          249,
+          8,
+          32
+        ],
+        [
+          22,
+          0,
+          0,
+          152,
+          25,
+          79
+        ],
+        [
+          20,
+          0,
+          0,
+          105,
+          22,
+          309
+        ]
+      ]
+    },
+    "forest": {
+      "macro_f1": 0.40799247452297543,
+      "balanced_accuracy": 0.40647095840634767,
+      "log_loss": 0.9805976415318993,
+      "accuracy": 0.672053872053872,
+      "setting": 5,
+      "warning": {
+        "limit": 0.5,
+        "thefts": 22,
+        "warned_before": 17,
+        "warned_late": 4,
+        "never": 1,
+        "median_days_ahead": 18.0,
+        "false_alarm_days_per_30": 0.0
+      },
+      "confusion": [
+        [
+          1432,
+          31,
+          2,
+          6,
+          0,
+          78
+        ],
+        [
+          138,
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          93,
+          13,
+          2,
+          30,
+          9,
+          1
+        ],
+        [
+          53,
+          0,
+          4,
+          222,
+          81,
+          31
+        ],
+        [
+          17,
+          4,
+          1,
+          72,
+          101,
+          83
+        ],
+        [
+          124,
+          0,
+          0,
+          55,
+          48,
+          229
+        ]
+      ]
+    },
+    "knows today's true stage": {
+      "macro_f1": 0.45852138202655235,
+      "balanced_accuracy": 0.47440718144188315,
+      "log_loss": 0.6726325407373663,
+      "accuracy": 0.7299663299663299
+    }
+  },
+  "forest_minus_chain_f1": {
+    "mean": 0.055624668796261816,
+    "low": 0.015384695254640129,
+    "high": 0.10065696194130493
+  },
+  "most_used": [
+    {
+      "name": "beacons_week",
+      "share": 0.043
+    },
+    {
+      "name": "fan_ratio_3weeks_max",
+      "share": 0.034
+    },
+    {
+      "name": "db_bytes_new_3weeks_max",
+      "share": 0.033
+    },
+    {
+      "name": "beacon_week",
+      "share": 0.029
+    },
+    {
+      "name": "out_jump_3weeks_max",
+      "share": 0.027
+    },
+    {
+      "name": "beacons_week_max",
+      "share": 0.027
+    },
+    {
+      "name": "fan_ratio_week",
+      "share": 0.027
+    },
+    {
+      "name": "beacon_3weeks_max",
+      "share": 0.026
+    },
+    {
+      "name": "out_jump_week_max",
+      "share": 0.026
+    },
+    {
+      "name": "fan_ratio_week_max",
+      "share": 0.025
+    },
+    {
+      "name": "beacon_week_max",
+      "share": 0.024
+    },
+    {
+      "name": "out_max_pc_week",
+      "share": 0.024
+    }
+  ]
+}

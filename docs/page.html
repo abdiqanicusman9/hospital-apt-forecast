@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where is the attacker next week?</title>
+<style>
+:root{color-scheme:light;--page:#f6f7f9;--card:#fff;--ink:#191919;--soft:#666;--line:#e3e5e8;--s1:#257de0;--s2:#f47230;--band:#00000010;--band2:#0000001f}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#101112;--card:#191919;--ink:#efefef;--soft:#9c9c9c;--line:#313335;--s1:#338ced;--s2:#e76624;--band:#ffffff14;--band2:#ffffff26}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:32px 16px 48px}
+h1{font-size:1.7rem;line-height:1.2;margin:0 0 8px}h2{font-size:1rem;margin:0 0 10px}
+p{margin:0 0 16px;max-width:68ch}.soft{color:var(--soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-size:.92rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--s1);margin:0}
+svg{display:block;width:100%;height:auto;touch-action:pan-y}svg text{fill:var(--soft);font-size:12px}
+.key{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;margin-right:14px}.key i{width:16px;height:3px;border-radius:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:720px){.two{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid var(--line);font-weight:400}th{color:var(--soft)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:9px;border-radius:0 4px 4px 0;background:var(--s1);min-width:1px}.bar.f{background:var(--s2);margin-top:2px}
+#day{font-variant-numeric:tabular-nums}.scroll{max-height:320px;overflow:auto}a{color:var(--s1)}
+#truth{min-height:1.5em}
+</style>
+<main>
+<h1>Where is the attacker next week?</h1>
+<p>Four simulated hospitals that the two models never saw while learning. Go through the days and guess for yourself: is somebody in there, and how far have they got? Then look at the answer.</p>
+<div class="row" id="pick" role="group" aria-label="Hospital"></div>
+<section class="card">
+  <h2>Chance that the attacker is collecting or stealing data in a week</h2>
+  <div><span class="key"><i style="background:var(--s1)"></i>chain</span><span class="key"><i style="background:var(--s2)"></i>forest</span><span class="soft" style="font-size:.88rem">dashed: the limit where each one raises the alarm</span></div>
+  <svg id="chart" viewBox="0 0 940 270" role="img" aria-label="Risk of theft in a week, per day and model"></svg>
+  <input type="range" id="slide" min="14" max="119" value="14" aria-label="Day">
+  <div class="row" style="margin-top:10px"><button id="play">Play</button><button id="show" aria-pressed="false">Show what really happened</button><strong id="day"></strong><span id="alarm" class="soft"></span></div>
+  <div id="truth" class="soft" style="margin-top:8px"></div>
+</section>
+<div class="two">
+  <section class="card"><h2>In the logs that day</h2><table id="facts"></table></section>
+  <section class="card"><h2>Stage in a week, according to the models</h2><table id="odds"></table></section>
+</div>
+<details class="card"><summary>All days as a table</summary><div class="scroll"><table id="all"></table></div></details>
+<p class="soft" style="margin-top:20px">Everything here is made up: the hospital, the people and the attacker. The code, the tests and what the models get wrong are on <a href="https://github.com/abdiqanicusman9/hospital-apt-forecast">GitHub</a>.</p>
+</main>
+<script>
+const D=/*DATA*/null,$=i=>document.getElementById(i),W=innerWidth<600?400:940,H=270,L=44,R=10,T=14,B=34;
+let h=0,day=14,open=false,timer=null;
+const risk=(m,d)=>D.hospitals[h][m][d][4]+D.hospitals[h][m][d][5],pc=v=>v>0&&v<.01?'<1%':Math.round(v*100)+'%';
+const x=d=>L+(W-L-R)*(d+.5)/120,y=v=>T+(H-T-B)*(1-v);
+const alarmed=(m,d)=>d>14&&risk(m,d)>D.limits[m]&&risk(m,d-1)>D.limits[m];
+const first=m=>{for(let d=15;d<120;d++)if(alarmed(m,d))return d;return null};
+function blocks(s){const o=[];let a=0;for(let i=1;i<=s.length;i++)if(i==s.length||s[i]!=s[a]){o.push([a,i,s[a]]);a=i}return o}
+function draw(){
+  const o=D.hospitals[h];let g='';
+  if(open)for(const[a,b,s]of blocks(o.stage))if(s)g+=`<rect x="${x(a-.5)}" y="${T}" width="${x(b)-x(a)}" height="${H-T-B}" fill="var(--band${s%2?'':'2'})"><title>${D.stages[s]}, day ${a} to ${b-1}</title></rect>`;
+  for(const v of[0,.25,.5,.75,1])g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v*100}%</text>`;
+  for(let d=0;d<=100;d+=20)g+=`<text x="${x(d)}" y="${H-14}" text-anchor="middle">${d?d:'day 0'}</text>`;
+  for(const[m,c]of[['chain','--s1'],['forest','--s2']]){
+    g+=`<line x1="${L}" x2="${W-R}" y1="${y(D.limits[m])}" y2="${y(D.limits[m])}" stroke="var(${c})" stroke-dasharray="4 5" opacity=".6"/>`;
+    let p='';for(let d=14;d<=day;d++)p+=(p?'L':'M')+x(d).toFixed(1)+' '+y(risk(m,d)).toFixed(1);
+    g+=`<path d="${p}" fill="none" stroke="var(${c})" stroke-width="2" stroke-linejoin="round"/><circle cx="${x(day)}" cy="${y(risk(m,day))}" r="4.5" fill="var(${c})" stroke="var(--card)" stroke-width="2"/>`}
+  g+=`<line x1="${x(day)}" x2="${x(day)}" y1="${T}" y2="${H-B}" stroke="var(--soft)" opacity=".5"/>`;
+  $('chart').setAttribute('viewBox',`0 0 ${W} ${H}`);$('chart').innerHTML=g;$('slide').value=day;$('day').textContent='Day '+day;
+  const on=['chain','forest'].filter(m=>{const f=first(m);return f!==null&&f<=day}).map(m=>`${m}: alarm since day ${first(m)}`);
+  $('alarm').textContent=on.length?on.join(', '):'no alarm so far';
+  const f=o.facts[day];
+  $('facts').innerHTML=`<tr><th>Most unusual reach</th><td>${f[0]} contacted ${f[1]} computers for administration, ${f[2]}× its usual</td></tr><tr><th>Furthest from own work</th><td>${f[3]} (${f[4]}), score ${f[5]} in two weeks</td></tr><tr><th>Most unusual upload</th><td>${f[7]>5?`${f[6]} sent ${f[7]} MB, ${f[8]>=10?'10 or more':f[8]} steps above its usual`:'nothing large'}</td></tr>`;
+  $('odds').innerHTML='<tr><th>Stage</th><th style="width:45%"></th><th class="n">chain</th><th class="n">forest</th></tr>'+D.stages.map((s,i)=>`<tr><td>${s}</td><td><div class="bar" style="width:${o.chain[day][i]*100}%"></div><div class="bar f" style="width:${o.forest[day][i]*100}%"></div></td><td class="n">${pc(o.chain[day][i])}</td><td class="n">${pc(o.forest[day][i])}</td></tr>`).join('');
+  $('truth').textContent=open?(o.stage.some(s=>s)?`Really: ${o.stage[day]?'stage '+D.stages[o.stage[day]]:'no attacker active'} on day ${day}`+(day<113?`, ${o.stage[day+7]?D.stages[o.stage[day+7]]:'nobody'} a week later.`:'.')+' '+blocks(o.stage).filter(b=>b[2]).map(b=>`${D.stages[b[2]]} ${b[0]}–${b[1]-1}`).join(', ')+'.':'Really: nobody ever attacked this hospital.'):'';
+}
+function table(){const o=D.hospitals[h];$('all').innerHTML='<tr><th>Day</th><th class="n">chain</th><th class="n">forest</th>'+(open?'<th>Really</th>':'')+'</tr>'+o.stage.map((s,d)=>d<14?'':`<tr><td>${d}</td><td class="n">${pc(risk('chain',d))}</td><td class="n">${pc(risk('forest',d))}</td>${open?`<td>${D.stages[s]}</td>`:''}</tr>`).join('')}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+D.hospitals.forEach((_,i)=>{const b=document.createElement('button');b.textContent='Hospital '+(i+1);b.onclick=()=>{stop();h=i;day=14;open=false;$('show').setAttribute('aria-pressed',false);$('show').textContent='Show what really happened';mark();draw();table()};$('pick').append(b)});
+const mark=()=>[...$('pick').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==h));
+$('slide').oninput=e=>{stop();day=+e.target.value;draw()};
+$('play').onclick=()=>{if(timer)return stop();if(day>=119)day=14;$('play').textContent='Pause';timer=setInterval(()=>{if(day>=119)return stop();day++;draw()},120)};
+$('show').onclick=()=>{open=!open;$('show').setAttribute('aria-pressed',open);$('show').textContent=open?'Hide the answer':'Show what really happened';draw();table()};
+$('chart').onpointermove=$('chart').onpointerdown=e=>{if(e.type=='pointermove'&&!e.buttons)return;const b=$('chart').getBoundingClientRect();stop();day=Math.max(14,Math.min(119,Math.floor(((e.clientX-b.left)/b.width*W-L)/(W-L-R)*120)));draw()};
+mark();draw();table();
+</script>
+</html>

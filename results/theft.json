@@ -1,0 +1,96 @@
+{
+  "hospitals": {
+    "train": 24,
+    "test": 24
+  },
+  "labels": {
+    "theft": 12,
+    "normal": 150
+  },
+  "draws": 10,
+  "theft_days": 263,
+  "machine_days": 123552,
+  "methods": {
+    "bytes sent, fixed limit": {
+      "average_precision": 0.06437713072298379,
+      "theft_days_found": 0.0,
+      "thefts": 20,
+      "thefts_found": 0,
+      "median_days_until_alarm": null,
+      "data_gone_before_alarm": 1.0
+    },
+    "time series only": {
+      "average_precision": 0.04518715350013933,
+      "theft_days_found": 0.011406844106463879,
+      "thefts": 20,
+      "thefts_found": 2,
+      "median_days_until_alarm": 11.0,
+      "data_gone_before_alarm": 0.9439565740715306
+    },
+    "few labels only": {
+      "average_precision": 0.7009251270642118,
+      "theft_days_found": 0.749809885931559,
+      "thefts": 20.0,
+      "thefts_found": 18.5,
+      "median_days_until_alarm": 1.4,
+      "data_gone_before_alarm": 0.3514485035022369,
+      "range": [
+        0.6302528957123025,
+        0.759349133419756
+      ]
+    },
+    "few labels + self-training": {
+      "average_precision": 0.3467959334827336,
+      "theft_days_found": 0.49429657794676807,
+      "thefts": 20.0,
+      "thefts_found": 12.6,
+      "median_days_until_alarm": 2.0714285714285716,
+      "data_gone_before_alarm": 0.5923573157480017,
+      "range": [
+        0.12726878146450973,
+        0.6713450867954861
+      ]
+    },
+    "few labels + reliable normals": {
+      "average_precision": 0.649964860982392,
+      "theft_days_found": 0.6958174904942966,
+      "thefts": 20.0,
+      "thefts_found": 18.3,
+      "median_days_until_alarm": 1.4,
+      "data_gone_before_alarm": 0.3574181921363168,
+      "range": [
+        0.5047624682357457,
+        0.7302130303689407
+      ]
+    },
+    "few labels, no time series": {
+      "average_precision": 0.13054249793206887,
+      "theft_days_found": 0.1144486692015209,
+      "thefts": 20.0,
+      "thefts_found": 7.9,
+      "median_days_until_alarm": 3.357142857142857,
+      "data_gone_before_alarm": 0.7287127195098106,
+      "range": [
+        0.08211399484075803,
+        0.1579139029206855
+      ]
+    },
+    "every day labelled (not realistic)": {
+      "average_precision": 0.8914377944210503,
+      "theft_days_found": 0.9581749049429658,
+      "thefts": 20,
+      "thefts_found": 20,
+      "median_days_until_alarm": 0.0,
+      "data_gone_before_alarm": 0.2641471771721713
+    }
+  },
+  "with_a_third_of_the_labels": {
+    "few labels only": 0.6091040770476367,
+    "few labels + self-training": 0.43889340079947126,
+    "few labels + reliable normals": 0.549144371119369
+  },
+  "better_than_few_labels_in": {
+    "few labels + self-training": 0,
+    "few labels + reliable normals": 2
+  }
+}
