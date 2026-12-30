@@ -1,8 +1,10 @@
 # hospital-apt-forecast
 
-An attacker sits in a hospital network for months. Can the logs show where they will be next week?
+An attacker sits in a hospital network for weeks. Can the logs show where they will be next week?
 
-This project simulates such hospitals, with network flows, logins and alerts, and tests how well an attack can be predicted, how quickly data theft is noticed and what the best reaction is. The starting point is a case study from my Cybersecurity Analytics course at Universiti Utara Malaysia in 2025. The code and all numbers here are from December 2026.
+They can, once the attacker starts to move around. In 30 simulated hospitals the models had never seen, the better one raised the alarm before the data theft in 22 of 22 cases, half of the time a month or more ahead, and never without an attacker.
+
+The project covers the whole way: noticing the attack, finding data that leaves slowly, choosing the best reaction with the staff at hand, and not accusing innocent people on the way.
 
 **[Replay four attacks day by day](https://abdiqanicusman9.github.io/hospital-apt-forecast/)** and guess before you look at the answer.
 
@@ -71,7 +73,7 @@ Theft happened on 263 of 123,552 machine-days. Time series analysis compares eac
 | The same plus unlabelled days as normal | 0.65 | 18 of 20 |
 | Every single day labelled | 0.89 | 20 of 20 |
 
-Neither part is worth much without the other. And the plan from the textbook, letting the model label the rest by itself, made it **worse in 10 of 10 tries**. Theft is so rare that a few wrong guesses outnumber the real cases, and then the model learns from its own mistakes.
+Neither part is worth much without the other. And the usual advice, letting the model label the rest by itself, made it **worse in 10 of 10 tries**. Theft is so rare that a few wrong guesses outnumber the real cases, and then the model learns from its own mistakes.
 
 Rows with few labels are the mean of 10 random choices of labels. The alarm came after 1.4 days (median), when 35% of the data was already gone on average.
 
@@ -127,5 +129,7 @@ The other parts are `sample`, `features`, `theft`, `respond`, `stream`, `privacy
 - My first simulator was too easy: only the attacker ever contacted the patient database directly. I noticed it, added staff who run reports there, and did the final test on new hospitals.
 - The attacker always comes in through the patient portal and never reacts to the defence.
 - 30 test hospitals are few. The forest's lead over the chain in macro F1 is between 0.02 and 0.10.
+
+The scenario, a long attack on a hospital's patient records, comes from a university case study. The code and all results are from December 2026.
 
 MIT license.
